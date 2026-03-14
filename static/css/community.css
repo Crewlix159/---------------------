@@ -1,0 +1,501 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a; /* темно-синий фон */
+            color: #e2e8f0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Основной контейнер чата */
+        .chat-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            background: #0b1120;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+        }
+
+        /* ===== Сайдбар с каналами и участниками ===== */
+        .sidebar {
+            width: 280px;
+            background: #111c2e;
+            border-right: 1px solid #1e2c42;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid #1e2c42;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header h2 i {
+            color: #4aa3ff;
+        }
+
+        .community-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #90b4d9;
+        }
+
+        .community-stats span i {
+            margin-right: 5px;
+            color: #4aa3ff;
+        }
+
+        .channels-section, .members-section {
+            padding: 20px;
+            border-bottom: 1px solid #1e2c42;
+        }
+
+        .section-title {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: #7b98b9;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title i {
+            color: #4aa3ff;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .channel-list, .members-list {
+            list-style: none;
+        }
+
+        .channel-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: #b8d1f0;
+        }
+
+        .channel-item:hover {
+            background: #1f334a;
+        }
+
+        .channel-item.active {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .channel-item i {
+            width: 24px;
+            font-size: 1rem;
+            color: #4aa3ff;
+            margin-right: 10px;
+        }
+
+        .channel-name {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .channel-badge {
+            background: #3b5f8a;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 12px;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .member-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1e3f60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 12px;
+            color: white;
+            background: linear-gradient(135deg, #2b5a8c, #1a3f60);
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .member-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            color: #7fa3c7;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .status-dot.offline {
+            background: #64748b;
+        }
+
+        .member-role {
+            background: #1f405e;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #b3d9ff;
+        }
+
+        /* ===== Основная область чата ===== */
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0b1423;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 20px 25px;
+            background: #0f1a2c;
+            border-bottom: 1px solid #1e2f44;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header-info h3 i {
+            color: #4aa3ff;
+            font-size: 1rem;
+        }
+
+        .chat-header-info p {
+            font-size: 0.85rem;
+            color: #8aa9cc;
+        }
+
+        .chat-header-actions {
+            display: flex;
+            gap: 15px;
+            color: #8aa9cc;
+        }
+
+        .chat-header-actions i {
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .chat-header-actions i:hover {
+            color: #4aa3ff;
+        }
+
+        /* Сообщения */
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #0b1423;
+        }
+
+        .message {
+            display: flex;
+            gap: 15px;
+            max-width: 80%;
+        }
+
+        .message.own-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #235b8c, #123a5e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            background: #1a2b3f;
+            padding: 14px 18px;
+            border-radius: 20px;
+            border-top-left-radius: 4px;
+            position: relative;
+        }
+
+        .own-message .message-content {
+            background: #1e3a5f;
+            border-top-right-radius: 4px;
+            border-top-left-radius: 20px;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .message-author {
+            font-weight: 600;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: #8aa0bd;
+        }
+
+        .message-badge {
+            background: #305f88;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: #d4edff;
+        }
+
+        .message-text {
+            color: #e0edff;
+            line-height: 1.5;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        .message-attachment {
+            margin-top: 10px;
+            background: #0e1e30;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #2a4565;
+        }
+
+        .message-attachment i {
+            font-size: 1.8rem;
+            color: #4aa3ff;
+        }
+
+        .message-attachment-info {
+            font-size: 0.85rem;
+        }
+
+        .message-attachment-info span {
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Системное сообщение */
+        .system-message {
+            align-self: center;
+            background: #16273d;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #b0c8e5;
+            border: 1px solid #284e73;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .system-message i {
+            color: #4aa3ff;
+        }
+
+        /* Форма ввода */
+        .chat-input-area {
+            padding: 20px 25px;
+            background: #0f1a2c;
+            border-top: 1px solid #1e2f44;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 15px;
+            background: #1c2d42;
+            border-radius: 40px;
+            padding: 6px 6px 6px 20px;
+            align-items: center;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 0;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #6d8bb0;
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .input-actions button {
+            background: transparent;
+            border: none;
+            color: #8aa9cc;
+            font-size: 1.3rem;
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-actions button:hover {
+            background: #2a405b;
+            color: #4aa3ff;
+        }
+
+        .send-button {
+            background: #0077b6 !important;
+            color: white !important;
+            font-size: 1rem !important;
+            padding: 10px 20px !important;
+            border-radius: 40px !important;
+            gap: 8px;
+        }
+
+        .send-button:hover {
+            background: #0096c7 !important;
+        }
+
+        /* Стили для эмодзи-пикера (упрощенно) */
+        .emoji-picker {
+            position: absolute;
+            bottom: 100px;
+            right: 30px;
+            background: #1a2b40;
+            border: 1px solid #2b4b70;
+            border-radius: 20px;
+            padding: 15px;
+            display: none;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .emoji-picker span {
+            font-size: 1.5rem;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.1s;
+        }
+
+        .emoji-picker span:hover {
+            transform: scale(1.2);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 80px;
+                overflow: visible;
+            }
+            .sidebar .channel-name,
+            .sidebar .member-info,
+            .sidebar .section-title span,
+            .community-stats span:not(:first-child),
+            .sidebar-header h2 span {
+                display: none;
+            }
+            .channel-item {
+                justify-content: center;
+            }
+            .channel-item i {
+                margin-right: 0;
+            }
+            .member-avatar {
+                margin-right: 0;
+            }
+            .community-stats {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .message {
+                max-width: 100%;
+            }
+        }

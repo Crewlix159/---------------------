@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат сообщества | ClimateWise</title>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/community.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Левая боковая панель: каналы и участники (пока пусто) -->
+
+        <!-- Основная часть: сообщения и ввод -->
+        <div class="chat-main">
+            <!-- Заголовок активного канала -->
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <h3>
+                        <i class="fas fa-hashtag"></i> общий
+                        <span style="font-size: 0.8rem; font-weight: normal; color: #8aa9cc; margin-left: 10px;">
+                            <i class="fas fa-star" style="color: #ffb74d;"></i> 128 участников
+                        </span>
+                    </h3>
+                    <p>Community. Обсуждаем климат, экологию и новости.</p>
+                </div>
+            </div>
+            
+            {% block content %}
+            <!-- Область сообщений -->
+            <div class="messages-area" id="messagesArea">
+                {% for message in data %}
+                    {% if message.email != email %}
+                        <!-- Чужое сообщение -->
+                        <div class="message">
+                            <div class="message-avatar">{{ message.user_email[0] }}</div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">{{ message.user_email }}</span>
+                                    <span class="message-time">{{ message.date_time }}</span>
+                                </div>
+                                <div class="message-text">
+                                    {{ message.comment }}
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <!-- Своё сообщение -->
+                        <div class="message own-message">
+                            <div class="message-avatar">В</div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-author">Вы</span>
+                                    <span class="message-time">{{ message.date_time }}</span>
+                                </div>
+                                <div class="message-text">
+                                    {{ message.comment }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            {% endblock %}
+            
+            <!-- ✅ ИСПРАВЛЕНО: Форма отправки вынесена за цикл -->
+            <form action="{{ url_for('community') }}" method="post" class="login">
+                <!-- Поле ввода сообщения -->
+                <div class="chat-input-area">
+                    <div class="input-wrapper">
+                        <input type="text" placeholder="Написать в #общий ..." name="messageInput" id="messageInput">
+                        <div class="input-actions">
+                            <button type="button" id="emojiButton"><i class="far fa-smile"></i></button>
+                            <button type="submit" class="send-button" id="sendButton">
+                                <i class="fas fa-paper-plane"></i> Отправить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Простой эмодзи-пикер (для демонстрации, скрыт по умолчанию) -->
+    <div class="emoji-picker" id="emojiPicker" style="display: none;">
+        <span>😊</span>
+        <span>👍</span>
+        <span>🔥</span>
+        <span>🌍</span>
+        <span>💚</span>
+        <span>😢</span>
+        <span>🎉</span>
+        <span>👏</span>
+        <span>♻️</span>
+        <span>🌱</span>
+        <span>💡</span>
+        <span>❓</span>
+    </div>
+
+    <script>
+        // Простой скрипт для демонстрации функциональности (эмодзи, отправка)
+        const messagesArea = document.getElementById('messagesArea');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const emojiButton = document.getElementById('emojiButton');
+        const emojiPicker = document.getElementById('emojiPicker');
+
+        // Функция добавления сообщения
+        function addOwnMessage(text) {
+            if (!text.trim()) return;
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message own-message';
+
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+            messageDiv.innerHTML = `
+                <div class="message-avatar">В</div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <span class="message-author">Вы</span>
+                        <span class="message-time">${timeStr}</span>
+                    </div>
+                    <div class="message-text">${text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+                </div>
+            `;
+            messagesArea.appendChild(messageDiv);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        // ⚠️ Изменение в JavaScript: используем форму для отправки
+        // Убираем обработчик клика на sendButton, так как теперь это кнопка отправки формы
+        
+        // Отправка по Enter (все еще можно использовать для удобства)
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                // Находим форму и отправляем её
+                document.querySelector('.login').submit();
+            }
+        });
+
+        // Эмодзи-пикер (простое открытие/закрытие и вставка)
+        emojiButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const picker = document.getElementById('emojiPicker');
+            picker.style.display = picker.style.display === 'grid' ? 'none' : 'grid';
+        });
+
+        // Вставка эмодзи в input
+        document.querySelectorAll('.emoji-picker span').forEach(emoji => {
+            emoji.addEventListener('click', () => {
+                messageInput.value += emoji.textContent;
+                emojiPicker.style.display = 'none';
+                messageInput.focus();
+            });
+        });
+
+        // Закрыть пикер при клике вне его
+        document.addEventListener('click', (e) => {
+            if (!emojiPicker.contains(e.target) && e.target !== emojiButton && !emojiButton.contains(e.target)) {
+                emojiPicker.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
